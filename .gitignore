@@ -1,0 +1,19 @@
+# Sensitive local configs
+mojie.yaml
+claude.sh
+
+# Runtime artifacts
+clash.log
+cache.db
+
+# Local/agent metadata
+.claude/
+.DS_Store
+
+# Binaries and downloaded archives
+clash
+clash-linux-amd64
+Country.mmdb
+*.tar.gz
+*.gz
+

@@ -1,0 +1,65 @@
+port: 7890
+socks-port: 7891
+redir-port: 7892
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: '127.0.0.1:9090'
+secret: ''
+
+# Shareable template:
+# 1. Replace the example nodes below with your own nodes.
+# 2. Do not commit or share real subscription links or credentials.
+# 3. Keep the group name "Proxy" if you want to keep using clash.sh as-is.
+
+proxies:
+  - name: 'Example-US'
+    type: vmess
+    server: example.com
+    port: 443
+    uuid: '00000000-0000-0000-0000-000000000000'
+    alterId: 0
+    cipher: auto
+    udp: true
+    tls: true
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: example.com
+
+  - name: 'Example-JP'
+    type: ss
+    server: example.org
+    port: 8388
+    cipher: aes-256-gcm
+    password: 'replace-with-your-password'
+    udp: true
+
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Example-US
+      - Example-JP
+      - DIRECT
+
+  - name: Domestic
+    type: select
+    proxies:
+      - DIRECT
+      - Proxy
+
+  - name: Others
+    type: select
+    proxies:
+      - Proxy
+      - DIRECT
+
+rules:
+  - DOMAIN-SUFFIX,chatgpt.com,Proxy
+  - DOMAIN-SUFFIX,openai.com,Proxy
+  - DOMAIN-SUFFIX,telegram.org,Proxy
+  - DOMAIN-SUFFIX,telegra.ph,Proxy
+  - GEOIP,CN,Domestic
+  - MATCH,Others
